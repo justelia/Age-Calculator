@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator 📅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative background rings -->
+  <div class="bg-ring bg-ring--1" aria-hidden="true"></div>
+  <div class="bg-ring bg-ring--2" aria-hidden="true"></div>
+
+  <main class="age-calculator" role="main">
+
+    <!-- Header -->
+    <header class="calc-header">
+      <div class="calc-icon" aria-hidden="true">📅</div>
+      <h1 class="calc-title">Age Calculator</h1>
+      <p class="calc-subtitle">Discover exactly how long you've been here</p>
+    </header>
+
+    <!-- Decorative divider -->
+    <div class="divider" aria-hidden="true">
+      <span class="divider__line"></span>
+      <span class="divider__dot"></span>
+      <span class="divider__line"></span>
+    </div>
+
+    <!-- Form area -->
+    <section class="calc-body">
+      <label class="field-label" for="dob">Date of Birth</label>
+      <input
+        type="date"
+        id="dob"
+        class="date-input"
+        aria-label="Enter your date of birth"
+      >
+
+      <button
+        class="calc-btn"
+        onclick="triggerCalculate()"
+        aria-label="Calculate my age"
+      >
+        Calculate Age
+      </button>
+    </section>
+
+    <!-- Result area -->
+    <div id="age-result" class="result-area" aria-live="polite" role="status">
+      <span class="result-placeholder">Your age will appear here</span>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // DOM bridge — connects pure script.js logic to the page
+    function triggerCalculate() {
+      var input  = document.getElementById('dob');
+      var result = document.getElementById('age-result');
+
+      if (!input.value) {
+        result.innerHTML = '<span class="result-error">Please select your date of birth first.</span>';
+        return;
+      }
+
+      var ageData = calculateAge(input.value); // from script.js
+
+      if (ageData.error) {
+        result.innerHTML = '<span class="result-error">' + ageData.error + '</span>';
+        return;
+      }
+
+      result.innerHTML =
+        '<div class="result-card">' +
+          '<div class="result-main">' +
+            '<span class="result-number">' + ageData.years + '</span>' +
+            '<span class="result-unit">years old</span>' +
+          '</div>' +
+          '<div class="result-detail">' +
+            ageData.totalMonths + ' months &nbsp;&middot;&nbsp; ' +
+            ageData.totalDays   + ' days total' +
+          '</div>' +
+          '<div class="result-note">Born ' + ageData.formatted + '</div>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+/* ============================================================
+   Age Calculator 📅 — style.css
+   Aesthetic: Soft editorial / warm almanac
+   Fonts: Playfair Display (display) + DM Sans (body)
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --cream:         #fdf6ee;
+  --parchment:     #f5ead8;
+  --terracotta:    #c1674a;
+  --terra-hover:   #a8563b;
+  --terra-light:   #e8977e;
+  --dusty-rose:    #d4a59a;
+  --brown-deep:    #3d2b1f;
+  --brown-mid:     #6b4c3b;
+  --brown-light:   #a07a65;
+  --text-main:     #2e1f14;
+  --text-soft:     #7a5c4a;
+  --text-muted:    #b09080;
+  --white:         #ffffff;
+
+  --shadow-card:   0 20px 60px rgba(80, 40, 20, 0.14),
+                   0 4px 16px rgba(80, 40, 20, 0.08);
+  --shadow-btn:    0 6px 20px rgba(193, 103, 74, 0.4);
+  --radius-card:   22px;
+  --radius-input:  12px;
+  --radius-btn:    12px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Body & Background ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  /* Warm gradient background */
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(232, 151, 126, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(212, 165, 154, 0.22) 0%, transparent 50%),
+    linear-gradient(160deg, #f9ede0 0%, #f0d9c8 40%, #e8cbb5 100%);
+}
+
+/* Decorative background rings */
+.bg-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 1px solid rgba(193, 103, 74, 0.1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-ring--1 {
+  width: 600px;
+  height: 600px;
+  top: -160px;
+  right: -160px;
+  border-width: 1.5px;
+  border-color: rgba(193, 103, 74, 0.12);
+}
+
+.bg-ring--2 {
+  width: 420px;
+  height: 420px;
+  bottom: -120px;
+  left: -120px;
+  border-color: rgba(212, 165, 154, 0.15);
+}
+
+/* ---------- Calculator Card ---------- */
+.age-calculator {
+  position: relative;
+  z-index: 1;
+  width: 360px;
+  /* Fixed — never stretches on mobile */
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 36px 32px 32px;
+  box-shadow: var(--shadow-card);
+
+  /* Subtle warm border */
+  border: 1px solid rgba(193, 103, 74, 0.12);
+
+  /* Entrance animation */
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Top accent strip */
+.age-calculator::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--terra-light) 30%,
+    var(--terracotta) 50%,
+    var(--terra-light) 70%,
+    transparent
+  );
+  border-radius: 0 0 4px 4px;
+}
+
+/* ---------- Header ---------- */
+.calc-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.calc-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1;
+  animation: floatIcon 3.5s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.calc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--brown-deep);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.calc-subtitle {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-soft);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Divider ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--parchment), transparent);
+}
+
+.divider__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dusty-rose);
+  flex-shrink: 0;
+}
+
+/* ---------- Form Body ---------- */
+.calc-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  align-self: flex-start;
+  padding-left: calc(10%);  /* aligns with the 80%-wide inputs */
+}
+
+/* Date input — 80% of card width */
+.date-input {
+  width: 80%;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text-main);
+  background: var(--cream);
+  border: 1.5px solid var(--parchment);
+  border-radius: var(--radius-input);
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.date-input:hover {
+  border-color: var(--dusty-rose);
+  background: #fefaf6;
+}
+
+.date-input:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(193, 103, 74, 0.12);
+  background: var(--white);
+}
+
+/* Button — 80% of card width */
+.calc-btn {
+  width: 80%;
+  padding: 14px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--terracotta) 0%, #b85840 100%);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background 0.22s, transform 0.15s, box-shadow 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.calc-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.18s;
+}
+
+.calc-btn:hover {
+  background: linear-gradient(135deg, var(--terra-hover) 0%, #9a4c33 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(193, 103, 74, 0.45);
+}
+
+.calc-btn:hover::after {
+  background: rgba(255,255,255,0.05);
+}
+
+.calc-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(193, 103, 74, 0.3);
+}
+
+/* ---------- Result Area ---------- */
+.result-area {
+  margin-top: 22px;
+  min-height: 52px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-placeholder {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.result-error {
+  font-size: 13px;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+/* Result card — shown after calculation */
+.result-card {
+  background: var(--cream);
+  border: 1px solid rgba(193, 103, 74, 0.15);
+  border-radius: 14px;
+  padding: 18px 16px 14px;
+  animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.result-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.result-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--terracotta);
+  line-height: 1;
+}
+
+.result-unit {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--brown-mid);
+  letter-spacing: 0.02em;
+}
+
+.result-detail {
+  font-size: 12px;
+  color: var(--text-soft);
+  font-weight: 400;
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.result-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ============================================================
+   📱 Mobile Responsive
+   Fixed 320px — never stretches edge-to-edge
+   ============================================================ */
+@media (max-width: 480px) {
+  .age-calculator {
+    width: 320px;
+    padding: 28px 22px 26px;
+  }
+
+  .calc-title {
+    font-size: 22px;
+  }
+
+  .calc-icon {
+    font-size: 30px;
+  }
+
+  .calc-subtitle {
+    font-size: 12px;
+  }
+
+  .date-input,
+  .calc-btn {
+    width: 82%;
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  .result-number {
+    font-size: 44px;
+  }
+
+  .result-unit {
+    font-size: 14px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 340px) {
+  .age-calculator {
+    width: 295px;
+    padding: 22px 16px 20px;
+  }
+
+  .calc-title {
+    font-size: 20px;
+  }
+
+  .result-number {
+    font-size: 38px;
+  }
+}
